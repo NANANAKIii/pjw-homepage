@@ -4,7 +4,7 @@
 
 ## 个人简介
 
-潘家，山东济南人，于中国农业大学取得工学博士学位，2023年赴北京大学开展联合培养计划，2024年通过留学基金委（CSC）赴比利时Universiteit Gent进行访问，2025年以“优秀博士“身份引进福建农林大学，农业工程学会大数据专委会委员，中国计算机学会会员。主要从事数据挖掘，计算机视觉与智能决策等方面研究。目前已在Computers and Electronics in Agriculture，Applied Soft Computing，Information Processing in Agriculture，International Journal of Agricultural and Biological Engineering，北京大学学报（自然科学版）和农业工程学报等国内外知名期刊或卓越期刊发表40余篇论文，其中以第一作者或通讯作者身份发表论文30余篇。主持一项福建省自然科学基金面上项目，作为骨干参加2项国家重点研发项目，2项国家自然科学基金项目以及1项云南省科技厅项目。担任Computers and Electronics in Agriculture；Information Processing in Agriculture；Applied Soft Computing；Artificial Intelligence in Agriculture；Mathematics；Measurement；Evolutionary Intelligence；Journal of Location Based Services等十余期刊或CCF会议审稿人。在International Conference on Smart Agriculture Innovative Development等国际会议进行口头报告。更多信息，请参考个人网站[https://pjw2146087.github.io/homepage/](https://pjw2146087.github.io/homepage/)
+潘家文，山东济南人，于中国农业大学取得工学博士学位，2023年赴北京大学开展联合培养计划，2024年通过留学基金委（CSC）赴比利时Universiteit Gent进行访问，2025年以“优秀博士“身份引进福建农林大学，农业工程学会大数据专委会委员，中国计算机学会会员。主要从事数据挖掘，计算机视觉与智能决策等方面研究。目前已在Computers and Electronics in Agriculture，Applied Soft Computing，Information Processing in Agriculture，International Journal of Agricultural and Biological Engineering，北京大学学报（自然科学版）和农业工程学报等国内外知名期刊或卓越期刊发表40余篇论文，其中以第一作者或通讯作者身份发表论文30余篇。主持一项福建省自然科学基金面上项目，作为骨干参加2项国家重点研发项目，2项国家自然科学基金项目以及1项云南省科技厅项目。担任Computers and Electronics in Agriculture；Information Processing in Agriculture；Applied Soft Computing；Artificial Intelligence in Agriculture；Mathematics；Measurement；Evolutionary Intelligence；Journal of Location Based Services等十余期刊或CCF会议审稿人。在International Conference on Smart Agriculture Innovative Development等国际会议进行口头报告。更多信息，请参考个人网站[https://pjw2146087.github.io/homepage/](https://pjw2146087.github.io/homepage/)
 
 ## 研究领域
 
