@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>潘家文 | 福建农林大学 人工智能学院</title>
+<title>个人主页</title>
 <style>
   :root{
     --primary:#17543f;
@@ -24,30 +24,31 @@
     font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
     color:var(--text);
     background:var(--bg);
-    line-height:1.75;
+    line-height:1.78;
     -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--primary-2);text-decoration:none;}
+  a{color:var(--primary-2);text-decoration:none;word-break:break-word;}
   a:hover{text-decoration:underline;}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
 
   /* ---------- 顶部导航 ---------- */
   .nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.88);
+    background:rgba(255,255,255,.9);
     backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
   }
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px;}
-  .brand{font-weight:700;letter-spacing:.5px;color:var(--primary);white-space:nowrap;}
-  .brand span{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px;}
-  .nav-links{display:flex;gap:4px;overflow-x:auto;}
+  .brand{font-weight:700;font-size:17px;letter-spacing:.5px;color:var(--primary);white-space:nowrap;}
+  .nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
   .nav-links a{
     padding:6px 12px;border-radius:999px;font-size:14px;color:var(--muted);white-space:nowrap;
+    transition:.18s;
   }
   .nav-links a:hover{background:#eef4f1;color:var(--primary);text-decoration:none;}
 
-  /* ---------- 个人信息头部 ---------- */
+  /* ---------- 顶部头图区域 ---------- */
   header.hero{
     background:
       radial-gradient(900px 380px at 82% -20%,rgba(43,132,101,.22),transparent 60%),
@@ -56,28 +57,25 @@
     border-bottom:1px solid var(--line);
   }
   .hero-inner{
-    display:flex;gap:36px;align-items:center;
-    padding:52px 24px 44px;
+    display:flex;gap:34px;align-items:center;
+    padding:48px 24px 40px;
   }
   .portrait{
-    flex:0 0 168px;width:168px;height:168px;border-radius:50%;
+    flex:0 0 156px;width:156px;height:156px;border-radius:50%;
     object-fit:cover;object-position:center top;
     border:5px solid #fff;box-shadow:0 12px 34px rgba(23,84,63,.22);
+    cursor:zoom-in;
   }
   .hero-text h1{
-    margin:0 0 6px;font-size:38px;letter-spacing:2px;color:var(--primary);
+    margin:0 0 10px;font-size:36px;letter-spacing:2px;color:var(--primary);line-height:1.25;
   }
-  .hero-text .en{font-size:15px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
-  .hero-text .role{margin:10px 0 4px;font-size:17px;font-weight:600;}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
-  .tag{
-    font-size:13px;padding:3px 12px;border-radius:999px;
-    background:rgba(43,132,101,.1);color:var(--primary);border:1px solid rgba(43,132,101,.2);
+  .hero-lead{
+    margin:0;font-size:15px;color:var(--muted);max-width:740px;
   }
-  .hero-links{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;}
+  .hero-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;}
   .btn{
     display:inline-flex;align-items:center;gap:6px;
-    padding:8px 18px;border-radius:999px;font-size:14px;
+    padding:7px 16px;border-radius:999px;font-size:13.5px;
     background:var(--primary);color:#fff;border:1px solid var(--primary);
     transition:.2s;
   }
@@ -85,154 +83,151 @@
   .btn.ghost{background:#fff;color:var(--primary);border-color:var(--line);}
   .btn.ghost:hover{background:#f1f7f4;color:var(--primary);}
 
-  /* ---------- 通用区块 ---------- */
-  section{padding:56px 0 8px;}
-  .sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:26px;}
+  /* ---------- 主体区块 ---------- */
+  main.wrap{padding-bottom:12px;}
+  section.md-section{padding:48px 0 4px;scroll-margin-top:72px;}
+  .sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:22px;}
   .sec-head h2{
-    margin:0;font-size:24px;letter-spacing:1px;color:var(--primary);
-    padding-left:14px;border-left:5px solid var(--accent);line-height:1.2;
+    margin:0;font-size:23px;letter-spacing:.8px;color:var(--primary);
+    padding-left:14px;border-left:5px solid var(--accent);line-height:1.25;
   }
-  .sec-head .en{font-size:13px;letter-spacing:2px;color:#9aada5;text-transform:uppercase;padding-bottom:2px;}
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:26px 28px;box-shadow:var(--shadow);
   }
-  .card p{margin:0 0 12px;}
-  .card p:last-child{margin-bottom:0;}
+  .card > *:first-child{margin-top:0;}
+  .card > *:last-child{margin-bottom:0;}
 
-  /* ---------- 研究方向 ---------- */
-  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .research{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px;box-shadow:var(--shadow);transition:.25s;position:relative;overflow:hidden;
+  /* ---------- Markdown 通用排版 ---------- */
+  .md-body p{margin:0 0 14px;}
+  .md-body p:last-child{margin-bottom:0;}
+  .md-body strong{color:var(--primary);}
+  .md-body h3{margin:22px 0 10px;font-size:17px;color:var(--primary);}
+  .md-body h4{margin:16px 0 8px;font-size:15.5px;color:var(--text);}
+  .md-body blockquote{
+    margin:14px 0;padding:12px 18px;
+    border-left:4px solid var(--primary-2);background:#f3f8f5;border-radius:0 10px 10px 0;
+    color:var(--muted);
   }
-  .research::after{
+  .md-body code{
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:.9em;background:#eef4f1;color:var(--primary);
+    padding:2px 6px;border-radius:5px;
+  }
+  .md-body pre{
+    background:#172520;color:#e7f2ed;padding:16px 18px;border-radius:10px;
+    overflow-x:auto;font-size:13.5px;line-height:1.6;
+  }
+  .md-body pre code{background:transparent;color:inherit;padding:0;}
+  .md-body hr{border:none;border-top:1px solid var(--line);margin:24px 0;}
+
+  /* 无序列表 */
+  .md-body ul{margin:10px 0 16px;padding-left:22px;}
+  .md-body ul li{padding:5px 0;}
+  .md-body ul li::marker{color:var(--primary-2);}
+
+  /* 有序列表（如论文列表） */
+  .md-body ol{margin:18px 0 8px;padding-left:28px;font-size:14.5px;color:#344640;}
+  .md-body ol li{padding:10px 0 10px 4px;border-bottom:1px dashed var(--line);}
+  .md-body ol li:last-child{border-bottom:none;}
+  .md-body ol li::marker{color:var(--primary-2);font-weight:600;}
+
+  /* H3 子卡片网格（如研究领域） */
+  .subgrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px;
+  }
+  .subcard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    transition:.22s;
+  }
+  .subcard::before{
     content:"";position:absolute;left:0;top:0;height:4px;width:100%;
-    background:linear-gradient(90deg,var(--primary),var(--accent));opacity:0;transition:.25s;
+    background:linear-gradient(90deg,var(--primary),var(--accent));
   }
-  .research:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(23,84,63,.14);}
-  .research:hover::after{opacity:1;}
-  .research .num{
-    width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--primary),var(--primary-2));
-    color:#fff;font-weight:700;font-size:15px;margin-bottom:14px;
-  }
-  .research h3{margin:0 0 8px;font-size:17px;color:var(--primary);}
-  .research p{margin:0;font-size:14.5px;color:var(--muted);}
+  .subcard:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(23,84,63,.13);}
+  .subcard h3{margin:0 0 10px;font-size:17px;color:var(--primary);}
+  .subcard p{margin:0 0 10px;font-size:14.5px;color:var(--muted);}
+  .subcard p:last-child{margin-bottom:0;}
 
-  /* ---------- 时间线 ---------- */
-  .timeline{position:relative;margin:0;padding:4px 0 4px 26px;list-style:none;}
-  .timeline::before{
-    content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;
-    background:linear-gradient(180deg,var(--primary-2),#d8e6df);
+  /* 表格 */
+  .table-wrap{
+    width:100%;overflow-x:auto;margin:16px 0;
+    border:1px solid var(--line);border-radius:12px;background:#fff;
   }
-  .timeline li{position:relative;padding:0 0 20px 0;}
-  .timeline li:last-child{padding-bottom:0;}
-  .timeline li::before{
-    content:"";position:absolute;left:-26px;top:9px;width:10px;height:10px;border-radius:50%;
-    background:#fff;border:2px solid var(--primary-2);
-  }
-  .timeline .when{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.5px;}
-  .timeline .what{font-weight:600;}
-  .timeline .where{font-size:14px;color:var(--muted);}
-
-  /* ---------- 项目 ---------- */
-  .proj{display:flex;flex-direction:column;gap:12px;}
-  .proj-item{
-    display:flex;gap:16px;align-items:flex-start;
-    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;
-    transition:.2s;
-  }
-  .proj-item:hover{border-color:rgba(43,132,101,.45);box-shadow:0 8px 22px rgba(23,84,63,.09);}
-  .badge{
-    flex:0 0 auto;font-size:12px;padding:3px 10px;border-radius:6px;margin-top:3px;
-    background:rgba(193,154,60,.14);color:#8a6a1c;border:1px solid rgba(193,154,60,.35);white-space:nowrap;
-  }
-  .badge.part{background:#eef4f1;color:var(--primary-2);border-color:#d6e6df;}
-  .proj-item .body{flex:1;}
-  .proj-item .title{font-weight:600;}
-  .proj-item .meta{font-size:13.5px;color:var(--muted);margin-top:2px;}
-
-  /* ---------- 论文 ---------- */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
-  .stat{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px;text-align:center;box-shadow:var(--shadow);
-  }
-  .stat .n{font-size:30px;font-weight:700;color:var(--primary);line-height:1.2;}
-  .stat .l{font-size:13px;color:var(--muted);margin-top:2px;}
-  table{
-    width:100%;border-collapse:collapse;font-size:14px;background:var(--card);
-    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-  }
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px;}
   thead th{
-    background:#eef4f1;color:var(--primary);text-align:left;padding:12px 14px;font-weight:600;
-    border-bottom:1px solid var(--line);white-space:nowrap;
+    background:#eef4f1;color:var(--primary);text-align:left;
+    padding:12px 14px;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;
   }
-  tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);}
+  tbody td{
+    padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);
+  }
   tbody tr:last-child td{border-bottom:none;}
-  tbody td:first-child,tbody td:nth-child(2),tbody td:nth-child(3){color:var(--text);font-weight:600;white-space:nowrap;}
-  .note{font-size:13px;color:var(--muted);margin-top:12px;}
-  .abbr{font-size:13.5px;color:var(--muted);line-height:1.9;margin-top:18px;}
-  .abbr b{color:var(--text);}
+  tbody td:first-child{color:var(--text);font-weight:600;white-space:nowrap;}
 
-  ol.pubs{
-    margin:26px 0 0;padding-left:26px;font-size:14.5px;color:#394b45;
-    counter-reset:none;
-  }
-  ol.pubs li{
-    padding:11px 0 11px 4px;border-bottom:1px dashed var(--line);
-  }
-  ol.pubs li:last-child{border-bottom:none;}
-  ol.pubs li::marker{color:var(--primary-2);font-weight:600;}
-  ol.pubs strong{color:var(--primary);}
-  .core{
-    display:inline-block;font-size:12px;padding:1px 8px;border-radius:5px;margin-left:4px;
-    background:rgba(43,132,101,.1);color:var(--primary-2);white-space:nowrap;
-  }
-  .corr{font-style:normal;}
+  /* 单张正文图片 */
+  .md-body img{max-width:100%;height:auto;border-radius:10px;cursor:zoom-in;}
 
-  /* ---------- 图集 ---------- */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  /* 研究示例图集 */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
   figure.shot{
     margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     overflow:hidden;cursor:zoom-in;transition:.25s;box-shadow:0 6px 18px rgba(23,84,63,.07);
+    display:flex;flex-direction:column;
   }
   figure.shot:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(23,84,63,.16);}
-  figure.shot img{display:block;width:100%;height:190px;object-fit:cover;background:#eef4f1;}
+  figure.shot img{
+    display:block;width:100%;height:200px;object-fit:contain;
+    background:#f9fbfa;padding:8px;border-radius:0;
+  }
   figure.shot figcaption{
     font-size:13.5px;color:var(--muted);padding:11px 14px;border-top:1px solid var(--line);
+    background:#fff;
   }
 
-  /* ---------- 灯箱 ---------- */
+  /* 灯箱 */
   .lightbox{
     position:fixed;inset:0;z-index:100;display:none;place-items:center;
-    background:rgba(12,26,21,.86);padding:32px;backdrop-filter:blur(6px);
+    background:rgba(12,26,21,.88);padding:32px;backdrop-filter:blur(6px);cursor:zoom-out;
   }
   .lightbox.open{display:grid;}
-  .lightbox img{max-width:92vw;max-height:82vh;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);}
-  .lightbox .cap{color:#dfece6;font-size:14px;margin-top:14px;text-align:center;}
+  .lightbox-inner{text-align:center;}
+  .lightbox img{
+    max-width:92vw;max-height:82vh;border-radius:10px;
+    background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+  .lightbox .cap{color:#dfece6;font-size:14px;margin-top:14px;}
+
+  /* 加载与错误提示 */
+  .status-box{
+    margin:56px auto;max-width:680px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);
+    box-shadow:var(--shadow);
+  }
+  .status-box h2{margin:0 0 10px;color:var(--primary);font-size:20px;}
 
   footer{
-    margin-top:64px;padding:34px 0;background:var(--primary);color:#cfe3da;font-size:13.5px;
+    margin-top:64px;padding:30px 0;background:var(--primary);color:#cfe3da;font-size:13.5px;
   }
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-  footer a{color:#eaf4ee;}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;}
+  footer a{color:#eaf4ee;text-decoration:underline;text-underline-offset:3px;}
 
-  /* ---------- 响应式 ---------- */
   @media (max-width:900px){
-    .grid-3{grid-template-columns:1fr;}
-    .stats{grid-template-columns:repeat(2,1fr);}
     .gallery{grid-template-columns:repeat(2,1fr);}
-    .hero-inner{flex-direction:column;text-align:center;gap:22px;padding-top:40px;}
-    .tags,.hero-links{justify-content:center;}
+    .hero-inner{flex-direction:column;text-align:center;gap:20px;padding:36px 20px 32px;}
+    .hero-actions{justify-content:center;}
     .hero-text h1{font-size:30px;}
   }
   @media (max-width:560px){
     .gallery{grid-template-columns:1fr;}
-    .stats{grid-template-columns:1fr 1fr;gap:12px;}
     .card{padding:20px;}
-    .proj-item{flex-direction:column;gap:8px;}
     .nav-links{display:none;}
     table{font-size:13px;}
     thead th,tbody td{padding:9px 10px;}
@@ -243,366 +238,331 @@
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <div class="brand">潘家文<span>福建农林大学 · 人工智能学院</span></div>
-    <div class="nav-links">
-      <a href="#about">个人简介</a>
-      <a href="#research">研究方向</a>
-      <a href="#edu">教育与工作</a>
-      <a href="#projects">科研项目</a>
-      <a href="#papers">论文成果</a>
-      <a href="#showcase">研究示例</a>
-    </div>
+    <a class="brand" id="nav-brand" href="#">个人主页</a>
+    <div class="nav-links" id="nav-links"></div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap hero-inner">
-    <img class="portrait" src="pjw-assets/portrait.jpg" alt="潘家文肖像">
-    <div class="hero-text">
-      <h1>潘 家 文</h1>
-      <div class="en">Pan Jiawen</div>
-      <div class="role">福建农林大学 人工智能学院 · 教师</div>
-      <div class="role" style="font-weight:400;font-size:15px;color:var(--muted)">
-        工学博士 · 中国农业大学 / 北京大学联合培养 · 比利时根特大学访问学者
-      </div>
-      <div class="tags">
-        <span class="tag">数据挖掘</span>
-        <span class="tag">计算机视觉</span>
-        <span class="tag">智能决策与优化</span>
-        <span class="tag">农业大数据</span>
-        <span class="tag">农业工程学会大数据专委会委员</span>
-        <span class="tag">中国计算机学会会员</span>
-      </div>
-      <div class="hero-links">
-        <a class="btn" href="https://pjw2146087.github.io/homepage/" target="_blank" rel="noopener">个人网站</a>
-        <a class="btn ghost" href="#papers">论文成果</a>
-        <a class="btn ghost" href="#projects">科研项目</a>
-      </div>
-    </div>
-  </div>
+<header class="hero" id="hero" style="display:none">
+  <div class="wrap hero-inner" id="hero-inner"></div>
 </header>
 
-<main class="wrap">
-
-  <!-- 个人简介 -->
-  <section id="about">
-    <div class="sec-head"><h2>个人简介</h2><div class="en">Biography</div></div>
-    <div class="card">
-      <p>
-        潘家文，山东济南人，于中国农业大学取得工学博士学位，2023年赴北京大学开展联合培养计划，2024年通过留学基金委（CSC）赴比利时 Universiteit Gent 进行访问，2025年以“优秀博士”身份引进福建农林大学。现为农业工程学会大数据专委会委员、中国计算机学会会员。
-      </p>
-      <p>
-        主要从事数据挖掘、计算机视觉与智能决策等方面研究。目前已在 <em>Computers and Electronics in Agriculture</em>、<em>Applied Soft Computing</em>、<em>Information Processing in Agriculture</em>、<em>International Journal of Agricultural and Biological Engineering</em>、北京大学学报（自然科学版）和农业工程学报等国内外知名期刊或卓越期刊发表 40 余篇论文，其中以第一作者或通讯作者身份发表论文 30 余篇。
-      </p>
-      <p>
-        主持一项福建省自然科学基金面上项目，作为骨干参加 2 项国家重点研发项目、2 项国家自然科学基金项目以及 1 项云南省科技厅项目。担任 <em>Computers and Electronics in Agriculture</em>、<em>Information Processing in Agriculture</em>、<em>Applied Soft Computing</em>、<em>Artificial Intelligence in Agriculture</em>、<em>Mathematics</em>、<em>Measurement</em>、<em>Evolutionary Intelligence</em>、<em>Journal of Location Based Services</em> 等十余期刊或 CCF 会议审稿人。在 International Conference on Smart Agriculture Innovative Development 等国际会议进行口头报告。
-      </p>
-    </div>
-  </section>
-
-  <!-- 研究方向 -->
-  <section id="research">
-    <div class="sec-head"><h2>研究方向</h2><div class="en">Research Interests</div></div>
-    <div class="grid-3">
-      <div class="research">
-        <div class="num">01</div>
-        <h3>数据挖掘（大数据领域）</h3>
-        <p>农业轨迹多变量时间序列分析，地理大数据与北斗应用，金融风险异常检测等。</p>
-      </div>
-      <div class="research">
-        <div class="num">02</div>
-        <h3>计算机视觉与图像处理</h3>
-        <p>视觉大模型，高分辨率遥感影像实例分割，路网构建，细粒度分类，植物病害检测，自动驾驶三维语义感知与红外自然光图像融合等。</p>
-      </div>
-      <div class="research">
-        <div class="num">03</div>
-        <h3>智能决策与统筹优化</h3>
-        <p>面向具身智能机器人、高维无偏、自动驾驶路径规划和神经网络参数配置等任务的优化方法研究，主要涉及差分进化算法、协方差演化策略、强化学习等。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 教育与工作 -->
-  <section id="edu">
-    <div class="sec-head"><h2>教育与工作经历</h2><div class="en">Education &amp; Experience</div></div>
-    <div class="grid-3" style="grid-template-columns:1.5fr 1fr">
-      <div class="card">
-        <h3 style="margin:0 0 18px;font-size:16px;color:var(--primary)">教育背景</h3>
-        <ul class="timeline">
-          <li>
-            <div class="when">2024 – 2025</div>
-            <div class="what">国家公派联合培养博士生 · 计算机应用技术</div>
-            <div class="where">比利时 Universiteit Gent　导师：Haosheng Huang 教授</div>
-          </li>
-          <li>
-            <div class="when">2023 – 2025</div>
-            <div class="what">联合培养计划</div>
-            <div class="where">北京大学 时空编码与智能计算联合实验室　导师：任伏虎 教授</div>
-          </li>
-          <li>
-            <div class="when">2021 – 2025</div>
-            <div class="what">博士 · 计算机科学与技术</div>
-            <div class="where">中国农业大学 信息与电气工程学院　导师：翟卫欣 副教授</div>
-          </li>
-          <li>
-            <div class="when">2018 – 2021</div>
-            <div class="what">硕士 · 软件工程</div>
-            <div class="where">昆明理工大学 信息与自动化工程学院（云南省计算机应用技术重点实验室）　导师：钱谦 教授</div>
-          </li>
-          <li>
-            <div class="when">2012 – 2016</div>
-            <div class="what">学士 · 网络工程</div>
-            <div class="where">济南大学 信息科学与工程学院</div>
-          </li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 18px;font-size:16px;color:var(--primary)">工作经历</h3>
-        <ul class="timeline">
-          <li>
-            <div class="when">2025.09 – 至今</div>
-            <div class="what">福建农林大学</div>
-            <div class="where">人工智能学院</div>
-          </li>
-          <li>
-            <div class="when">2025.11 – 2026.08</div>
-            <div class="what">福建农林大学</div>
-            <div class="where">计算机与信息学院</div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 科研项目 -->
-  <section id="projects">
-    <div class="sec-head"><h2>科研项目</h2><div class="en">Research Projects</div></div>
-    <div class="proj">
-      <div class="proj-item">
-        <span class="badge">主持</span>
-        <div class="body">
-          <div class="title">时空弱连接约束下的异构跨模态信息解缠的农村路网生成研究</div>
-          <div class="meta">福建省自然科学基金面上项目</div>
-        </div>
-      </div>
-      <div class="proj-item">
-        <span class="badge part">参与</span>
-        <div class="body">
-          <div class="title">自动驾驶农机智能导航与自主作业关键技术研发</div>
-          <div class="meta">国家重点研发计划项目　项目执行期：2025.01 – 2026.12</div>
-        </div>
-      </div>
-      <div class="proj-item">
-        <span class="badge part">参与</span>
-        <div class="body">
-          <div class="title">无人农场全场景智能导航控制与精细作业应用示范</div>
-          <div class="meta">国家重点研发计划项目　项目执行期：2021.12 – 2025.11</div>
-        </div>
-      </div>
-      <div class="proj-item">
-        <span class="badge part">参与</span>
-        <div class="body">
-          <div class="title">面向农机补贴的农机轨迹时空特征数据挖掘方法研究</div>
-          <div class="meta">国家自然科学基金项目　项目执行期：2024.01 – 2026.12</div>
-        </div>
-      </div>
-      <div class="proj-item">
-        <span class="badge part">参与</span>
-        <div class="body">
-          <div class="title">视觉注意转移时序效应认知机制研究</div>
-          <div class="meta">国家自然科学基金项目　项目执行期：2021.01 – 2024.12</div>
-        </div>
-      </div>
-      <div class="proj-item">
-        <span class="badge part">参与</span>
-        <div class="body">
-          <div class="title">时空编码与多模态信息融合的植保无人机路径规划研究</div>
-          <div class="meta">云南省科技厅项目　项目执行期：2024.02 – 2024.10</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 论文成果 -->
-  <section id="papers">
-    <div class="sec-head"><h2>论文成果</h2><div class="en">Publications</div></div>
-
-    <div class="stats">
-      <div class="stat"><div class="n">42</div><div class="l">近五年发表论文</div></div>
-      <div class="stat"><div class="n">31</div><div class="l">第一 / 通讯作者论文</div></div>
-      <div class="stat"><div class="n">13</div><div class="l">中科院一区 / ESI 前10%</div></div>
-      <div class="stat"><div class="n">2</div><div class="l">中文 EI 卓越期刊</div></div>
-    </div>
-
-    <div class="card" style="padding:0;overflow:hidden">
-      <table>
-        <thead>
-          <tr><th style="width:110px">年份</th><th style="width:70px">数量</th><th style="width:130px">期刊索引</th><th>详细信息</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>2026</td><td>8</td><td>SCI</td>
-            <td>1篇 COMPAG（中科院一区 TOP，ESI 前10%，IF=10.3）<br>1篇 INPA（中科院一区 TOP，ESI 前10%，IF=8.9）<br>1篇 ASOC（中科院二区 TOP，ESI 前10%，IF=7.8）<br>1篇 GeoInformatica（CCF B，地理信息学领域顶刊）<br>2篇 GSIS（中科院二区，ESI 前20%，IF=5.4）<br>1篇 IJABE（农业工程重要期刊，中科院三区，IF=3.1）<br>1篇 JSSE（SCI）</td>
-          </tr>
-          <tr>
-            <td>2025</td><td>8</td><td>SCI</td>
-            <td>3篇 COMPAG（中科院一区 TOP，ESI 前10%，IF=10.3）<br>1篇 ASOC（中科院二区 TOP，ESI 前10%，IF=7.8）<br>1篇 ATECH（中科院二区 TOP，ESI 前20%，IF=7.3）<br>1篇 IJABE（农业工程重要期刊，中科院三区，IF=3.1）<br>1篇 IJIS（SCI）</td>
-          </tr>
-          <tr>
-            <td></td><td></td><td>EI（卓越期刊）</td>
-            <td>1篇 北京大学学报（自然科学版）</td>
-          </tr>
-          <tr>
-            <td>2024</td><td>10</td><td>SCI</td>
-            <td>5篇 COMPAG（中科院一区 TOP，ESI 前10%，IF=10.3）<br>1篇 INPA（中科院一区 TOP，ESI 前10%，IF=8.9）<br>1篇 IJABE（农业工程重要期刊，中科院三区，IF=3.1）<br>1篇 RSI（SCI）</td>
-          </tr>
-          <tr>
-            <td></td><td></td><td>CCF C 期刊</td>
-            <td>1篇 Soft Computing</td>
-          </tr>
-          <tr>
-            <td></td><td></td><td>SSCI</td>
-            <td>1篇 Psychological Research</td>
-          </tr>
-          <tr>
-            <td>2023 及以前</td><td>3</td><td>SCI</td>
-            <td>1篇 IJABE（农业工程重要期刊，中科院三区，IF=3.1）</td>
-          </tr>
-          <tr>
-            <td></td><td></td><td>SSCI</td>
-            <td>1篇 JCP（心理认知学顶刊）</td>
-          </tr>
-          <tr>
-            <td></td><td></td><td>EI（卓越期刊）</td>
-            <td>1篇 农业工程学报</td>
-          </tr>
-          <tr>
-            <td></td><td></td><td>CSCD 核心</td>
-            <td>1篇 小型微型计算机系统<br>1篇 计算机科学与探索</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">注：所有分区均以 2025 年中科院分区表为标准。过去 5 年共发表论文 42 篇，其中以通讯作者 / 第一作者身份发表 31 篇，包括 13 篇中科院一区或 ESI 前 10% 的高水平 SCI 期刊论文、2 篇 SSCI、2 篇中文 EI 卓越期刊论文。</p>
-
-    <div class="abbr">
-      <b>COMPAG</b>：Computers and Electronics in Agriculture（全球唯一在“农业综合”与“计算机：跨学科应用”双领域登顶一区的 SCI 期刊，在“农业综合”学科所有期刊中排名第 1）　
-      <b>INPA</b>：Information Processing in Agriculture　
-      <b>ASOC</b>：Applied Soft Computing Journal　
-      <b>ATECH</b>：Smart Agricultural Technology　
-      <b>GSIS</b>：Geo-spatial Information Science　
-      <b>IJABE</b>：International Journal of Agricultural and Biological Engineering　
-      <b>JSSE</b>：Journal of Systems Science and Systems Engineering　
-      <b>JCP</b>：Journal of Cognitive Psychology　
-      <b>RSI</b>：Review of Scientific Instruments　
-      <b>IJIS</b>：International Journal of Intelligent Systems
-    </div>
-
-    <h3 style="margin:34px 0 0;font-size:17px;color:var(--primary)">代表性论文（按发表时间排序）</h3>
-    <ol class="pubs">
-      <li>ZHAI W, GUO H, <strong>Pan J</strong><span class="core">独立通讯作者</span> et al. An automatic parameter search framework for agricultural machinery trajectory operation mode identification by deeply weakly informed deep reinforcement learning[J]. Computers and Electronics in Agriculture, 2026, 253: 112172.（中科院一区 TOP，SCI，影响因子 10.3）</li>
-      <li>Zhai W, He Z, Liu J, <strong>Pan J</strong><span class="core">独立通讯作者</span>. DCST-Encoder: A dual-context encoder with spatiotemporal feature enhancement for identifying agricultural machinery trajectory operation modes in multivariate time series[J]. Information Processing in Agriculture, 2026.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 8.9）</li>
-      <li>ZHAI W, CHENG X, LIU J, <strong>Pan J</strong><span class="core">独立通讯作者</span> et al. Agricultural machinery operation mode identification based on a multifiltered graph convolutional neural network with self-learning graph topology[J]. GeoInformatica, 2026, 30(2): 28.（CCF B，地理信息学顶刊）</li>
-      <li>ZHAI W, CAO G, LIU J, <strong>PAN J</strong><span class="core">独立通讯作者</span> et al. VRPNet: a multi-range spatiotemporal information capture network based on amplified feature deformation[J]. Geo-spatial Information Science, 2026: 1-21.（中科院二区，SCI，影响因子 5.4）</li>
-      <li>ZHAI W, LUO T, LI Y, <strong>PAN J</strong><span class="core">独立通讯作者</span> et al. Agricultural machinery trajectory field-road classification based on a local direction centrality measurement clustering algorithm and direction statistical feature[J]. Geo-spatial Information Science, 2026: 1-21.（中科院二区，SCI，影响因子 5.4）</li>
-      <li>ZHAI W, LYU Z, LI Z, <strong>PAN J</strong><span class="core">独立通讯作者</span> et al. SSL-GAT: A self-supervised learning-based graph attention network for agricultural machinery trajectory operation mode identification[J]. International Journal of Agricultural and Biological Engineering, 2026, 19(2): 282-293.（SCI，影响因子 3.1）</li>
-      <li>QIAN Q, YAN D, LIU J, <strong>PAN J</strong><span class="core">独立通讯作者</span> et al. An Enhanced Slime Mould Algorithm Based on Quasi-conjugate Search Mechanism[J]. Journal of Systems Science and Systems Engineering, 2026: 1-33.（SCI，影响因子 2.1）</li>
-      <li>Zhai W, Luo Y, Liu J, <strong>Pan J</strong><span class="core">独立通讯作者</span> et al. An adaptive spatiotemporal two-branch network in time series classification for identifying agricultural machinery trajectory operation modes[J]. Applied Soft Computing, 2026.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 7.8）</li>
-      <li>Qian Q, Cao W, Song M, <strong>Pan J</strong><span class="core">独立通讯作者</span> et al. Alzheimer’s disease recognition with a multi-scale feature fusion network based on embedding attention maps[J]. Applied Soft Computing, 2025: 114481.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 7.8）</li>
-      <li>Zhai W, Chen L, Liu J, <strong>Pan J</strong><span class="core">独立通讯作者</span> et al. Dual-domain Context-aware network in time series classification for identifying agricultural machinery trajectory operation mode[J]. Smart Agricultural Technology, 2025: 101774.（SCI，中科院二区，ESI 前 20% 期刊，影响因子 7.1）</li>
-      <li>Zhai W, Zhang X, Liu J, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Wu C. A dual-level interactive cascade network for agricultural machinery trajectory operation mode identification[J]. Computers and Electronics in Agriculture, 2025, 238: 110788.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Zhai W, Wu Y, Liu J, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Wu C. BiLSTM-SAGCN: a hybrid model of BiLSTM with a semiadaptation graph convolutional network for agricultural machinery trajectory operation mode identification[J]. Computers and Electronics in Agriculture, 2025, 230: 110193.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Zhai W, Ni Z, Xu Z, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Wu C. T2R-pix2pix: A method for constructing rural thematic road network based on pix2pix[J]. Computers and Electronics in Agriculture, 2025, 230: 109911.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Zhai W, Guo Z, Han R, <strong>Pan J</strong><span class="core">独立通讯作者</span> et al. Application note: Autonomous operation mode identification of agricultural machinery with large language models[J]. International Journal of Agricultural and Biological Engineering, 2025, 18(5): 215-222.（SCI，中科院三区，影响因子 3.1）</li>
-      <li><strong>潘家文</strong>, 翟卫欣, 郭舟, 胡班韶, 程承旗, 吴才聪. 基于空间衰减自扩散机制的黏菌遗传混合算法[J]. 北京大学学报（自然科学版）, 2025, 61(01): 14-44.（中文 EI，卓越期刊）</li>
-      <li><strong>Pan J</strong>, Wu C, Zhai W. A hybrid genetic slime mould algorithm for parameter optimization of field-road trajectory segmentation models[J]. Information Processing in Agriculture, 2024, 11(4): 590-602.（SCI，中科院一区，影响因子 8.9）</li>
-      <li>Zhai W, Xu Z, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Guo Z, Wu C. A general image classification model for agricultural machinery trajectory mode recognition[J]. Computers and Electronics in Agriculture, 2024, 227: 109629.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Zhai W, Guo Z, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Xu J, Wu C. Addressing local sparsity in massive agricultural machinery trajectories: A BiLSTM-GRU approach[J]. Computers and Electronics in Agriculture, 2024, 226: 109376.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Zhai W, Xiong X, Mo G, Xiao Y, Wu C, Xu Z, and <strong>Pan J</strong><span class="core">独立通讯作者</span>. A Bagging-SVM field-road trajectory classification model based on feature enhancement[J]. Computers and Electronics in Agriculture, 2024, 217: 108635.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Zhai W, Kuang X, Cheng X, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Wu C. Reconstruction of missing points in agricultural machinery trajectory based on bidirectional adjacent information[J]. Computers and Electronics in Agriculture, 2024, 220: 108920.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Zhai W, Mo G, Xiao Y, Xiong X, Wu C, Zhang X, Xu Z, and <strong>Pan J</strong><span class="core">独立通讯作者</span>. GAN-BiLSTM network for field-road classification on imbalanced GNSS recordings[J]. Computers and Electronics in Agriculture, 2024, 216: 108457.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Qian Q, Li H, Wang A, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Song M, Feng Y, Li Y. An Augmented Slime Mold Algorithm Based on Spiral Sensing Search Mechanism and Its Engineering Application for Photovoltaic Cell Parameter Identification Problem[J]. International Journal of Intelligent Systems, 2025, 2025(1): 9642959.（SCI，中科院三区，影响因子 4.8）</li>
-      <li><strong>Pan J</strong>, Guo Z, Wu C, Zhai W. Parameter optimization of the field-road trajectory segmentation model based on the chaos sensing slime mould algorithm[J]. Soft Computing, 2024, 28(19): 11065-11132.（CCF C 期刊论文）</li>
-      <li>Zhai W, Xu Z, Liu J, Xiong X, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Chung S, Bochtis D, Wu C. Feature deformation network with multi-range feature enhancement for agricultural machinery operation mode identification[J]. International Journal of Agricultural and Biological Engineering, 2024, 17(4): 265-275.（SCI，中科院三区，影响因子 3.1）</li>
-      <li>Qian Q, Luo W, <strong>Pan J</strong><span class="core">独立通讯作者</span>, Song M, Feng Y, Li Y. Dual-path differential perturbation sand cat swarm optimization algorithm integrated with escape mechanism[J]. Review of Scientific Instruments, 2024, 95(11).（SCI，影响因子 1.6）</li>
-      <li>Qian Q, <strong>Pan J</strong><span class="core">除导师外第一作者</span>, Song M, Li Y, Yin J, Feng Y, Fu Y. Generalization of sequence effects from conflict to cueing tasks[J]. Psychological Research, 2024, 88(7): 2080-2095.（SSCI，影响因子 2.1）</li>
-      <li>Xiao Y, Mo G, Xiong X, <strong>Pan J</strong><span class="core">共同第一作者</span>, Hu B, Wu C, Zhai W. DR-XGBoost: An XGBoost model for field-road segmentation based on dual feature extraction and recursive feature elimination[J]. International Journal of Agricultural and Biological Engineering, 2023, 16(3).（SCI，中科院三区，影响因子 3.1）</li>
-      <li>翟卫欣, <strong>潘家文</strong><span class="core">除导师外第一作者</span>, 兰玉彬, 吴才聪. 基于多元振荡黏菌算法的田路分割模型参数优化方法[J]. 农业工程学报, 2022, 38(18): 176-183.（中文 EI，卓越期刊）</li>
-      <li><strong>潘家文</strong>, 钱谦, 伏云发, 冯勇. 模糊自适应并行遗传算法在函数优化中的应用[J]. 小型微型计算机系统, 2021, 42(11): 2313-2322.（CSCD 核心，CCF 中文 B 类）</li>
-      <li><strong>潘家文</strong>, 钱谦, 伏云发, 冯勇. 最优权动态控制学习机制的多种群遗传算法[J]. 计算机科学与探索, 2021, 15(12): 2421-2437.（CSCD 核心，CCF 中文 B 类）</li>
-      <li>Qian Q, <strong>Pan J</strong><span class="core">除导师外第一作者</span>, Song M, Feng Y, Fu Y, Shinomori K. Feature Integration is not the whole story of the sequence effects of symbolic cueing[J]. Journal of Cognitive Psychology, 2020, 32(7): 645-660.（SSCI，影响因子 1.5）</li>
-      <li>Yu T, <strong>Pan J</strong>, Qian Q, Song M, Yin J, Feng Y, Fu Y, Li Y. Improved slime mould algorithm by perfecting bionic-based mechanisms[J]. International Journal of Bio-Inspired Computation, 2023, 22(1): 1-15.（SCI，中国自动化学会 CAA A 类，影响因子 2.0）</li>
-      <li>Qian Q, Deng Y, Sun H, <strong>Pan J</strong>, Yin J, Feng Y, Fu Y, Li Y. Enhanced beetle antennae search algorithm for complex and unbiased optimization[J]. Soft Computing, 2022, 26(19): 10331-10369.（SCI，CCF C 期刊论文）</li>
-      <li>李光阳, <strong>潘家文</strong>, 钱谦, 殷继彬, 伏云发, 冯勇. 融合学习机制的多混沌麻雀搜索算法[J]. 计算机科学与探索, 2023, 17(05): 1057-1074.（CSCD 核心，CCF 中文 B 类）</li>
-      <li>Wu C, Li D, Zhang X, <strong>Pan J</strong>, Quan L, Yang L, Yang W, Ma Q, Su C, Zhai W. China’s agricultural machinery operation big data system[J]. Computers and Electronics in Agriculture, 2023, 205: 107594.（SCI，中科院一区，ESI 前 10% 期刊，影响因子 10.3）</li>
-      <li>Zhai W, Han R, <strong>Pan J</strong>, et al. Wheat harvester convoys spatiotemporal patterns mining using a recursive search-based DBSCAN algorithm[J]. International Journal of Agricultural and Biological Engineering, 2025, 18(6): 221-229.（SCI，中科院三区，影响因子 3.1）</li>
-      <li>Zheng B, <strong>Pan J</strong>, Qian Q, et al. Enhanced PID-based search algorithm based on a novel population diversity metric[J]. Cluster Computing, 2026, 29(1): 23.（SCI，中科院三区，影响因子 5.5）</li>
-      <li>Qian Q, He H, <strong>Pan J</strong>, et al. Aimed-movement responses and distributional analysis indicate distinctive cognitive control mechanisms in arrow cueing tasks[J]. Attention, Perception, &amp; Psychophysics, 2026, 88(1): 42.（SSCI，影响因子 2.0）</li>
-      <li>郑彪, 钱谦, <strong>潘家文</strong>, 张晓丽, 冯勇, 李英娜. 融合动态感知与双向搜索的精英群引导 PID 搜索算法及其应用[J]. 信息与控制.</li>
-      <li>何洪玉, <strong>潘家文</strong>, 钱谦. 融合正交学习和动态平衡的麻雀搜索算法及应用[J]. 计算机应用研究, 2025, 42(08): 2398-2407. DOI: 10.19734/j.issn.1001-3695.2024.11.0526.</li>
-      <li>Lv H, Qian Q, <strong>Pan J</strong>, et al. Application of Multi-Strategy Controlled Rime Algorithm in Path Planning for Delivery Robots[J]. Biomimetics, 2025, 10(7): 476.（SCI，影响因子 4.2）</li>
-      <li>GUO Z, <strong>PAN J</strong>, ZHAI W. TIM: trajectory-image-audio multimodal learning for agricultural machinery trajectory time-series classification[J]. GeoInformatica, 2026, 30(2): 27.（SCI，影响因子 2.5）</li>
-    </ol>
-  </section>
-
-  <!-- 研究示例 -->
-  <section id="showcase">
-    <div class="sec-head"><h2>研究示例</h2><div class="en">Research Showcase</div></div>
-    <div class="gallery">
-      <figure class="shot"><img src="pjw-assets/agricultural-time-series.png" alt="地理时间序列分析与农机轨迹"><figcaption>地理时间序列分析与农机轨迹</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/financial-time-series.png" alt="金融时间序列分析"><figcaption>金融时间序列分析</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/remote-sensing.png" alt="高分辨率遥感图像处理与田块分割"><figcaption>高分辨率遥感图像处理与田块分割</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/vegetation-remote-sensing.png" alt="植被遥感监测与分类"><figcaption>植被遥感监测与分类</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/image-fusion.png" alt="红外与自然光图像融合"><figcaption>红外与自然光图像融合</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/crop-disease-detection.png" alt="作物病害检测"><figcaption>作物病害检测</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/point-cloud-perception.png" alt="三维语义点云感知"><figcaption>三维语义点云感知</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/road-network.png" alt="路网生成"><figcaption>路网生成</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/neural-architecture-search.png" alt="神经架构搜索"><figcaption>神经架构搜索</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/vehicle-path-planning.png" alt="自动驾驶路径规划"><figcaption>自动驾驶路径规划</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/uav-path-planning.png" alt="无人机路径规划"><figcaption>无人机路径规划</figcaption></figure>
-      <figure class="shot"><img src="pjw-assets/eeg-emotion-recognition.png" alt="脑电情绪识别实验结果"><figcaption>脑电情绪识别实验</figcaption></figure>
-    </div>
-  </section>
-
+<main class="wrap" id="app">
+  <div class="status-box" id="loading">正在实时加载 Markdown 内容…</div>
 </main>
 
 <footer>
   <div class="wrap">
-    <div>© 2026 潘家文 · 福建农林大学 人工智能学院</div>
-    <div><a href="https://pjw2146087.github.io/homepage/" target="_blank" rel="noopener">个人网站</a> · 数据来源：个人简历（截至 2026 年）</div>
+    <div id="footer-title">© 个人主页</div>
+    <div id="footer-meta"></div>
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox">
-  <div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-inner">
     <img id="lightbox-img" src="" alt="">
     <div class="cap" id="lightbox-cap"></div>
   </div>
 </div>
 
+<script src="vendor/marked.min.js"></script>
 <script>
-  (function () {
-    var lightbox = document.getElementById('lightbox');
-    var lbImg = document.getElementById('lightbox-img');
-    var lbCap = document.getElementById('lightbox-cap');
+(function () {
+  var DEFAULT_MD = 'pjw.md';
+  var params = new URLSearchParams(window.location.search);
+  var requested = params.get('md') || DEFAULT_MD;
 
-    document.querySelectorAll('figure.shot').forEach(function (fig) {
-      fig.addEventListener('click', function () {
-        lbImg.src = fig.querySelector('img').src;
-        lbCap.textContent = fig.querySelector('figcaption').textContent;
-        lightbox.classList.add('open');
+  // 仅允许当前站点下的相对 .md 路径，防止路径穿越或外部脚本注入
+  function resolveMdPath(raw) {
+    if (!raw || typeof raw !== 'string') return DEFAULT_MD;
+    var trimmed = raw.trim().replace(/^\/+/, '');
+    if (
+      /^[a-zA-Z0-9_\-./\u4e00-\u9fa5]+\.md$/i.test(trimmed) &&
+      trimmed.indexOf('..') === -1
+    ) {
+      return trimmed;
+    }
+    return DEFAULT_MD;
+  }
+
+  var mdPath = resolveMdPath(requested);
+  var app = document.getElementById('app');
+  var navBrand = document.getElementById('nav-brand');
+  var navLinks = document.getElementById('nav-links');
+  var hero = document.getElementById('hero');
+  var heroInner = document.getElementById('hero-inner');
+  var footerTitle = document.getElementById('footer-title');
+  var footerMeta = document.getElementById('footer-meta');
+
+  // 灯箱逻辑
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbCap = document.getElementById('lightbox-cap');
+
+  function openLightbox(src, caption) {
+    lbImg.src = src;
+    lbImg.alt = caption || '';
+    lbCap.textContent = caption || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lbImg.src = '';
+  }
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  function isImageOnlyParagraph(node) {
+    if (!node || node.tagName !== 'P') return false;
+    var children = Array.from(node.childNodes).filter(function (c) {
+      return !(c.nodeType === 3 && !c.textContent.trim());
+    });
+    return children.length === 1 && children[0].tagName === 'IMG';
+  }
+
+  function enhanceSection(sectionEl, nodes) {
+    // 1. 检测是否全部由图片段落组成（如“研究示例”）
+    var meaningful = nodes.filter(function (n) {
+      return n.nodeType === 1;
+    });
+    if (meaningful.length >= 2 && meaningful.every(isImageOnlyParagraph)) {
+      var gallery = document.createElement('div');
+      gallery.className = 'gallery';
+      meaningful.forEach(function (p) {
+        var img = p.querySelector('img');
+        var fig = document.createElement('figure');
+        fig.className = 'shot';
+        img.loading = 'lazy';
+        fig.appendChild(img);
+        var cap = document.createElement('figcaption');
+        cap.textContent = img.getAttribute('alt') || '';
+        fig.appendChild(cap);
+        fig.addEventListener('click', function () {
+          openLightbox(img.src, cap.textContent);
+        });
+        gallery.appendChild(fig);
+      });
+      sectionEl.appendChild(gallery);
+      return;
+    }
+
+    // 2. 检测是否由多个 H3 子区块组成（如“研究领域”）
+    var h3Indices = [];
+    meaningful.forEach(function (el, idx) {
+      if (el.tagName === 'H3') h3Indices.push(idx);
+    });
+    if (h3Indices.length >= 2 && h3Indices[0] === 0) {
+      var grid = document.createElement('div');
+      grid.className = 'subgrid';
+      for (var i = 0; i < h3Indices.length; i++) {
+        var start = h3Indices[i];
+        var end = i + 1 < h3Indices.length ? h3Indices[i + 1] : meaningful.length;
+        var subcard = document.createElement('div');
+        subcard.className = 'subcard md-body';
+        for (var j = start; j < end; j++) {
+          subcard.appendChild(meaningful[j]);
+        }
+        grid.appendChild(subcard);
+      }
+      sectionEl.appendChild(grid);
+      return;
+    }
+
+    // 3. 常规卡片包装（支持表格横向滚动、图片灯箱、混合图集）
+    var card = document.createElement('div');
+    card.className = 'card md-body';
+    meaningful.forEach(function (el) {
+      if (el.tagName === 'TABLE') {
+        var wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        wrap.appendChild(el);
+        card.appendChild(wrap);
+      } else {
+        card.appendChild(el);
+      }
+    });
+    card.querySelectorAll('img').forEach(function (img) {
+      img.loading = 'lazy';
+      img.addEventListener('click', function () {
+        openLightbox(img.src, img.getAttribute('alt') || '');
       });
     });
+    sectionEl.appendChild(card);
+  }
 
-    lightbox.addEventListener('click', function () {
-      lightbox.classList.remove('open');
-      lbImg.src = '';
+  function renderMarkdown(markdownText, lastModified) {
+    marked.setOptions({
+      gfm: true,
+      breaks: false
     });
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') lightbox.classList.remove('open');
+    var temp = document.createElement('div');
+    temp.innerHTML = marked.parse(markdownText);
+
+    // 外部链接新标签打开
+    temp.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (/^https?:\/\//i.test(href)) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
     });
-  })();
+
+    var children = Array.from(temp.childNodes).filter(function (n) {
+      return n.nodeType === 1;
+    });
+
+    // 提取第一个 H2 之前的顶部信息作为 Hero（标题 + 肖像 + 导语）
+    var firstH2Index = children.findIndex(function (el) {
+      return el.tagName === 'H2';
+    });
+    var introNodes = firstH2Index === -1 ? children : children.slice(0, firstH2Index);
+    var bodyNodes = firstH2Index === -1 ? [] : children.slice(firstH2Index);
+
+    var titleText = '个人主页';
+    var portraitImg = null;
+    var extraIntro = [];
+
+    introNodes.forEach(function (el) {
+      if (el.tagName === 'H1' && titleText === '个人主页') {
+        titleText = el.textContent.trim();
+      } else if (!portraitImg && isImageOnlyParagraph(el)) {
+        portraitImg = el.querySelector('img');
+      } else {
+        extraIntro.push(el);
+      }
+    });
+
+    document.title = titleText + ' | 个人主页';
+    navBrand.textContent = titleText;
+    footerTitle.textContent = '© ' + new Date().getFullYear() + ' ' + titleText;
+
+    // 渲染 Hero 区域
+    heroInner.innerHTML = '';
+    if (portraitImg) {
+      portraitImg.className = 'portrait';
+      portraitImg.addEventListener('click', function () {
+        openLightbox(portraitImg.src, portraitImg.getAttribute('alt') || titleText);
+      });
+      heroInner.appendChild(portraitImg);
+    }
+    var heroText = document.createElement('div');
+    heroText.className = 'hero-text';
+    var h1 = document.createElement('h1');
+    h1.textContent = titleText;
+    heroText.appendChild(h1);
+
+    if (extraIntro.length && bodyNodes.length > 0) {
+      var lead = document.createElement('div');
+      lead.className = 'hero-lead md-body';
+      extraIntro.forEach(function (el) { lead.appendChild(el); });
+      heroText.appendChild(lead);
+    }
+
+    var actions = document.createElement('div');
+    actions.className = 'hero-actions';
+    var rawBtn = document.createElement('a');
+    rawBtn.className = 'btn ghost';
+    rawBtn.href = mdPath;
+    rawBtn.target = '_blank';
+    rawBtn.rel = 'noopener';
+    rawBtn.textContent = '查看原始 Markdown (' + mdPath + ')';
+    actions.appendChild(rawBtn);
+    heroText.appendChild(actions);
+
+    heroInner.appendChild(heroText);
+    hero.style.display = 'block';
+
+    // 按 H2 拆分渲染各区块，并自动生成顶部导航
+    app.innerHTML = '';
+    navLinks.innerHTML = '';
+
+    if (bodyNodes.length === 0 && extraIntro.length > 0) {
+      var fallbackSec = document.createElement('section');
+      fallbackSec.className = 'md-section';
+      enhanceSection(fallbackSec, extraIntro);
+      app.appendChild(fallbackSec);
+    }
+
+    var sections = [];
+    var current = null;
+    bodyNodes.forEach(function (el) {
+      if (el.tagName === 'H2') {
+        current = { heading: el, nodes: [] };
+        sections.push(current);
+      } else if (current) {
+        current.nodes.push(el);
+      }
+    });
+
+    sections.forEach(function (sec, idx) {
+      var secId = 'section-' + (idx + 1);
+      var secTitle = sec.heading.textContent.trim();
+      var shortTitle = secTitle.replace(/（.*?）|\(.*?\)/g, '').trim() || secTitle;
+
+      var navLink = document.createElement('a');
+      navLink.href = '#' + secId;
+      navLink.textContent = shortTitle;
+      navLinks.appendChild(navLink);
+
+      if (idx < 2) {
+        var jump = document.createElement('a');
+        jump.className = idx === 0 ? 'btn' : 'btn ghost';
+        jump.href = '#' + secId;
+        jump.textContent = shortTitle;
+        actions.insertBefore(jump, rawBtn);
+      }
+
+      var sectionEl = document.createElement('section');
+      sectionEl.className = 'md-section';
+      sectionEl.id = secId;
+
+      var head = document.createElement('div');
+      head.className = 'sec-head';
+      head.appendChild(sec.heading);
+      sectionEl.appendChild(head);
+
+      enhanceSection(sectionEl, sec.nodes);
+      app.appendChild(sectionEl);
+    });
+
+    // 页脚来源与更新时间
+    var metaHtml = '实时渲染自 <a href="' + mdPath + '" target="_blank" rel="noopener">' + mdPath + '</a>';
+    if (lastModified) {
+      var d = new Date(lastModified);
+      if (!isNaN(d.getTime())) {
+        metaHtml += ' · 更新时间：' + d.toLocaleString('zh-CN', { hour12: false });
+      }
+    }
+    footerMeta.innerHTML = metaHtml;
+  }
+
+  // 带时间戳与 no-store 禁用缓存，确保上传/修改 md 后刷新即见最新版本
+  var fetchUrl = mdPath + '?t=' + Date.now();
+  fetch(fetchUrl, { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var lastMod = res.headers.get('Last-Modified');
+      return res.text().then(function (text) {
+        return { text: text, lastMod: lastMod };
+      });
+    })
+    .then(function (data) {
+      renderMarkdown(data.text, data.lastMod);
+    })
+    .catch(function (err) {
+      app.innerHTML =
+        '<div class="status-box">' +
+        '<h2>无法加载 Markdown 文件：' + mdPath + '</h2>' +
+        '<p>错误信息：' + err.message + '</p>' +
+        '<p>如果你是直接双击本地 HTML 文件打开的，请通过 GitHub Pages 网址或本地 HTTP 服务访问。</p>' +
+        '</div>';
+    });
+})();
 </script>
 
 </body>
