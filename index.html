@@ -465,13 +465,6 @@
 
     var actions = document.createElement('div');
     actions.className = 'hero-actions';
-    var rawBtn = document.createElement('a');
-    rawBtn.className = 'btn ghost';
-    rawBtn.href = mdPath;
-    rawBtn.target = '_blank';
-    rawBtn.rel = 'noopener';
-    rawBtn.textContent = '查看原始 Markdown (' + mdPath + ')';
-    actions.appendChild(rawBtn);
     heroText.appendChild(actions);
 
     heroInner.appendChild(heroText);
@@ -514,7 +507,7 @@
         jump.className = idx === 0 ? 'btn' : 'btn ghost';
         jump.href = '#' + secId;
         jump.textContent = shortTitle;
-        actions.insertBefore(jump, rawBtn);
+        actions.appendChild(jump);
       }
 
       var sectionEl = document.createElement('section');
